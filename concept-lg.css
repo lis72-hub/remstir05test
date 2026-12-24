@@ -6,7 +6,6 @@ body footer.footer :is(p,a,.text-button){color:#fff3f7}
 body>header{--header-bg:#f4e5eb;background:var(--header-bg);color:var(--ink);border-bottom:1px solid #d9bac6}
 header .brand svg text{fill:var(--ink)}
 body>header .head a[href^='tel:']{color:var(--ink)}
-body>header .head a[href^='tel:']::before{filter:brightness(.35)}
 body>header nav{color:inherit;background:var(--header-bg)}body>header .menu{background:transparent;color:inherit;border-color:#63152f66}
 #home .photo-hero .washer-toggle{background:#f8e8ed;color:#611c33;border-color:#fff;box-shadow:0 3px 12px #35132159}
 header .wrap.head{min-height:56px;padding-block:4px;gap:clamp(8px,2vw,22px)}
@@ -19,7 +18,9 @@ header .head .brand svg{width:clamp(125px,19vw,205px);height:auto}
 #home .service-banner .hero-notes{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;padding:0;border:0}#home .service-banner .hero-notes span{color:white;background:#58032166;border:1px solid #ffffff55;padding:5px 10px;border-radius:6px}#home .service-banner .actions .button{color:white;border-color:#ffffffaa}#home .service-banner .actions .warm{color:#730329;background:white;border-color:white}
 @media(max-width:620px){:root{--head-height:54px}.head .brand{gap:5px}#home .service-banner{grid-template-columns:minmax(0,1fr);padding:0 18px}#home .service-banner-copy{padding:26px 0 12px}#home .service-banner-art{justify-self:center;width:auto;max-width:100%;height:clamp(170px,48vw,260px)}}
 header .head a[href^='tel:']{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:4px 0;background:transparent;border:0;color:#522235;font-size:clamp(12px,1.2vw,15px);font-weight:600;white-space:nowrap}
-header .head a[href^='tel:']::before{content:'';width:16px;height:16px;flex:none;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a50034' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M4 3h4l2 5-3 2c1.6 3.3 3.7 5.4 7 7l2-3 5 2v4c0 1-1 2-2 2C10 21 3 14 2 5c0-1 1-2 2-2Z'/%3E%3C/svg%3E")}
+header .head a[href^='tel:']::before{content:'';width:clamp(26px,3vw,30px);aspect-ratio:1;flex:none;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23d0092d' stroke='%23d0092d' stroke-width='1.4' stroke-linejoin='round'%3E%3Cpath d='M4 3h4l2 5-3 2c1.6 3.3 3.7 5.4 7 7l2-3 5 2v4c0 1-1 2-2 2C10 21 3 14 2 5c0-1 1-2 2-2Z'/%3E%3C/svg%3E")}
+@media(prefers-reduced-motion:no-preference){header .head a[href^='tel:']::before{animation:header-phone-pulse 1.8s ease-in-out infinite}}
+@keyframes header-phone-pulse{50%{opacity:.55}}
 header .head a[href^='tel:']:hover{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:600px){header .wrap.head{min-height:48px}header .head a[href^='tel:']{margin-left:auto}}
 main{--inset:max(calc((100% - 1140px)/2),clamp(16px,3vw,44px))}
@@ -70,8 +71,12 @@ main :is(#prices,#repair-photos,#reviews,#service-area) .section-head .eyebrow{c
 body footer.footer{font-size:14px;padding-block:26px}body footer.footer .footer-top{display:grid;grid-template-columns:auto max-content max-content 1fr auto;grid-template-areas:"name phone wa vk credit" "privacy privacy privacy privacy credit";gap:12px 18px;align-items:center;justify-items:start}
 .footer-top>span:first-child{grid-area:name;font-weight:700}.footer-top a[href^="tel:"]{grid-area:phone}.footer-top a[href*="wa.me"]{grid-area:wa}.footer-top a[href*="vk.ru"]{grid-area:vk}.footer-top [data-privacy]{grid-area:privacy}.footer-top .credit{grid-area:credit;justify-self:end}body footer.footer p{border-top:1px solid #ffffff40;padding-top:12px;margin:14px 0 0;font-size:13px}
 @media(max-width:800px){body footer.footer .footer-top{grid-template-columns:max-content 1fr;grid-template-areas:"name name" "phone phone" "wa vk" "privacy credit";gap:10px 12px}}
-body footer.footer a:is([href*="wa.me"],[href*="vk.ru"]){background:#202337;color:#fff;padding:5px 10px;border-radius:6px}
-body footer.footer a:is([href*="wa.me"],[href*="vk.ru"]):hover{background:#101325}
+body footer.footer .footer-top{grid-template-columns:auto auto 1fr auto;grid-template-areas:"name phone socials privacy"}
+.footer-socials{grid-area:socials;display:flex;align-items:center;gap:4px}.footer-socials .messenger-link{display:inline-grid;place-items:center;width:44px;height:44px}body footer.footer .footer-socials .messenger-link{font-size:0}
+body footer.footer a.credit{display:flex;width:fit-content;margin:8px 0 0 auto;align-items:center;gap:3px;font-size:8px;line-height:1.2}body footer.footer a.credit .cube{width:12px;height:12px;padding:0;font-size:4px;line-height:1}
+#request .contact-list a[href^="tel:"]{background:#f8eaf0;color:#730329;border:1px solid #dbb4c3;border-radius:10px;padding:10px 14px;font-weight:700}
+@media(max-width:800px){body footer.footer .footer-top{grid-template-columns:minmax(0,1fr);grid-template-areas:"name" "phone" "socials" "privacy";gap:6px}body footer.footer{padding-bottom:calc(78px + env(safe-area-inset-bottom))}}
+@media(max-width:600px){#request .contact-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#request .contact-list a[href^="tel:"]{grid-column:1/-1}#request .contact-list a.messenger-link{flex-direction:column;justify-content:center;text-align:center;padding:8px 2px;font-size:13px}}
 @media(min-width:761px){#home .service-banner{grid-template-columns:minmax(0,1fr) minmax(0,48%)}}
 .banner-reveal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;isolation:isolate}
 .banner-shortcuts,#home .banner-reveal .service-banner-art{grid-area:1/2;justify-self:end;width:96%}
@@ -86,6 +91,7 @@ body footer.footer a:is([href*="wa.me"],[href*="vk.ru"]):hover{background:#10132
 @media(max-width:760px){#home .service-banner{grid-template-columns:minmax(0,1fr)}.banner-reveal{width:min(100%,480px);justify-self:center;margin-bottom:14px}}
 @media(prefers-reduced-motion:reduce){#home .banner-reveal .service-banner-art,.banner-shortcuts,#home .banner-shortcuts .button{animation:none}}
 .banner-reveal:focus-within .banner-shortcuts{animation:none}
+#home .banner-shortcuts .button[href^="tel:"]{background:#fff;color:#730329;text-shadow:none;border-color:#fff}
 #prices .repair-video-section>p{color:#fff;font-size:17px}
 #prices .repair-video-section>h3{color:#fff}
 .repair-video-nav{display:none}
@@ -99,3 +105,22 @@ body footer.footer a:is([href*="wa.me"],[href*="vk.ru"]):hover{background:#10132
   .repair-video-card video{width:100%;height:clamp(220px,50svh,400px);object-fit:contain}
 }
 #request #lead{border:2px solid #a1063b;border-radius:30px}
+body :is(a,.text-button){text-decoration:none!important}
+.menu-title{display:none}.master-intro{display:block;font-size:clamp(22px,2.5vw,34px);line-height:1.15;margin:12px 0;text-transform:uppercase}
+@media(max-width:600px){body>header #nav.open{position:absolute;inset:100% 0 auto auto;width:min(15rem,85vw);max-height:calc(100dvh - var(--head-height) - 68px);display:flex;flex-flow:column nowrap;align-items:stretch;gap:4px;padding:8px;background:transparent;border:0;box-shadow:none;backdrop-filter:none;overflow-x:hidden;overflow-y:auto}#nav.open .menu-title,#nav.open a{flex:none;text-align:right;background:transparent;color:white;text-shadow:0 1px 2px #250913,0 0 3px #250913,0 0 5px #250913;padding:9px 14px}#nav.open .menu-title{display:block;font-size:18px}#nav.open a{display:block;min-height:44px;font-weight:700}}
+@media(max-width:600px) and (prefers-reduced-motion:no-preference){#nav.open a{animation:mobile-menu-enter .4s ease-out both}#nav.open a:nth-of-type(2){animation-delay:.4s}#nav.open a:nth-of-type(3){animation-delay:.8s}#nav.open a:nth-of-type(4){animation-delay:1.2s}#nav.open a:nth-of-type(5){animation-delay:1.6s}#nav.open a:focus-visible{animation:none}}
+@keyframes mobile-menu-enter{from{transform:translateX(calc(100% + 8px))}to{transform:translateX(0)}}
+.form-real-contacts{flex-wrap:wrap}.form-real-contacts .messenger-link,#request .contact-list .messenger-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:16px;font-weight:700}.messenger-link svg{display:block;flex:none;width:30px;height:30px;padding:4px;border-radius:9px;background:#177b4f}.messenger-vk svg{background:#1269bc}.messenger-max svg{background:linear-gradient(145deg,#235fcf,#6c40bc)}
+.mobile-bar{background:rgb(255 255 255 / 80%);backdrop-filter:blur(10px)}
+.mobile-bar a.button[href^='tel:']{background:rgb(155 0 44 / 88%);color:white;border:1px solid #a1063b}
+.mobile-bar button[data-callback]{background:rgb(255 255 255 / 70%);color:#89032f;border:1px solid #a1063b}
+@media(max-width:760px){
+  #home .service-banner{padding-block:26px 18px}
+  #home .service-banner-copy{display:contents}
+  #home .service-banner h1{grid-row:2;margin-bottom:6px}
+  #home .service-banner .eyebrow{grid-row:1}
+  #home .service-banner .banner-reveal{grid-row:3}
+  #home .service-banner .lead{grid-row:4}
+  #home .service-banner .hero-notes{grid-row:5}
+  #home .service-banner .actions{grid-row:6}
+}

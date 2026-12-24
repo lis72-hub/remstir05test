@@ -139,59 +139,21 @@
     dialog.querySelector('.close').onclick=()=>dialog.close();
   }
   const contactInputs=[...document.querySelectorAll('#lead [name="contact"],#callback-form [name="contact"]')];
-  function contactValue(raw){
-    const text=String(raw).trim(),digits=text.replace(/\D/g,'');
-    if(text.startsWith('@')||/[a-z]/i.test(text)&&text.includes('@'))return text.length>=3?{kind:'text',value:text}:{kind:'invalid',value:text};
-    if(digits.length===0)return {kind:'empty',value:''};
-    const prefixed=text.startsWith('+7')||(digits.length>=11&&['7','8'].includes(digits[0]));
-    let national=prefixed?digits.slice(1):digits;
-    if(!prefixed&&national.length<=10&&national.startsWith('8'))national=national.slice(1);
-    if(national.length<=10){let value='+7';if(national.length)value+=` (${national.slice(0,3)}`;if(national.length>=3)value+=')';if(national.length>3)value+=` ${national.slice(3,6)}`;if(national.length>6)value+=`-${national.slice(6,8)}`;if(national.length>8)value+=`-${national.slice(8,10)}`;return {kind:'phone',complete:national.length===10,value};}
-    return {kind:'invalid',value:text};
-  }
-  function validation(input){
-    const result=contactValue(input.value);
-    input.setCustomValidity(result.kind==='invalid'?'Введите российский номер в формате +7 и 10 цифр или контакт вида @имя.':result.kind==='phone'&&!result.complete?'Введите все 10 цифр номера после +7.':'');
-    return result;
-  }
   for(const input of contactInputs){
-    input.placeholder='+7 (___) ___-__-__ или @имя';input.inputMode='tel';input.autocomplete='tel';input.dataset.mask='russian-phone';
-    input.closest('label').firstChild.textContent='Телефон или контакт для ответа';
-    input.addEventListener('input',()=>{
-      const raw=input.value,rawDigits=raw.replace(/\D/g,'');
-      const result=contactValue(raw);
-      if(result.kind==='text'||result.kind==='invalid'){input.setCustomValidity(result.kind==='invalid'?'Введите номер +7 и 10 цифр или контакт вида @имя.':'');return;}
-      input.setCustomValidity('');
-      // Keep the familiar +7 (…) template but reveal only groups already typed.
-      if(!rawDigits){input.value='';return;}
-      const hasPrefix=(rawDigits.length>=11&&['7','8'].includes(rawDigits[0]))||raw.trimStart().startsWith('+7');
-      let national=hasPrefix?rawDigits.slice(1):rawDigits;
-      // Russian mobile numbers begin with 9; discard a typed domestic trunk 8.
-      if(!hasPrefix&&national.length<=10&&national.startsWith('8'))national=national.slice(1);
-      let formatted='+7';
-      if(national.length)formatted+=` (${national.slice(0,3)}`;
-      if(national.length>=3)formatted+=')';
-      if(national.length>3)formatted+=` ${national.slice(3,6)}`;
-      if(national.length>6)formatted+=`-${national.slice(6,8)}`;
-      if(national.length>8)formatted+=`-${national.slice(8,10)}`;
-      const before=(raw.slice(0,input.selectionStart??raw.length).match(/\d/g)||[]).length;
-      const prefixDigits=hasPrefix?1:0;
-      const wanted=1+Math.max(0,before-prefixDigits);
+    input.type='tel';input.inputMode='tel';input.placeholder='+7 (___) ___-__-__';
+    input.pattern=String.raw`\+7 \([0-9]{3}\) [0-9]{3}-[0-9]{2}-[0-9]{2}`;
+    input.title='Введите 10 цифр номера после +7';
+    input.closest('label').firstChild.textContent='Телефон для ответа';
+    input.addEventListener('input',event=>{
+      const raw=input.value, digits=raw.replace(/\D/g,''), deleting=event.inputType?.startsWith('delete');
+      if(!digits || (deleting && digits==='7')){input.value='';return;}
+      const prefix=raw.startsWith('+7') || (/^[78]/.test(digits) && (digits.length===11 || digits.length===1));
+      const n=digits.slice(prefix?1:0).slice(0,10);
+      const count=Math.max(1,raw.slice(0,input.selectionStart).replace(/\D/g,'').length+(prefix?0:1));
+      const formatted='+7'+(n?' ('+n.slice(0,3):'')+(n.length>3?') '+n.slice(3,6):'')+(n.length>6?'-'+n.slice(6,8):'')+(n.length>8?'-'+n.slice(8):'');
       input.value=formatted;
-      let position=0,count=0;
-      while(position<formatted.length&&count<wanted){if(/\d/.test(formatted[position]))count++;position++;}
-      try{input.setSelectionRange(position,position);}catch{}
+      let pos=0,left=count;while(pos<formatted.length && left){if(/\d/.test(formatted[pos]))left--;pos++;}input.setSelectionRange(pos,pos);
     });
-    input.addEventListener('blur',()=>validation(input));
-  }
-  for(const form of [document.getElementById('lead'),document.getElementById('callback-form')]){
-    form.addEventListener('submit',event=>{
-      const input=form.querySelector('[name="contact"]'),result=validation(input);
-      if(!result.value||!['text','phone'].includes(result.kind)||result.kind==='phone'&&!result.complete){
-        event.preventDefault();event.stopImmediatePropagation();input.reportValidity();return;
-      }
-      if(result.kind==='phone')input.value=result.value;
-    },true);
   }
   $('review-open')?.addEventListener('click',()=>reviewDialog.showModal());
   document.addEventListener('click',e=>{
