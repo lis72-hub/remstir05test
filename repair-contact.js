@@ -66,7 +66,7 @@
     form.hidden = false;
   });
   $('.contact-list').append(link(max,'Канал MAX'));
-  const marks={'wa.me':['wa','<path d="M3 21l1.3-4A9 9 0 114.6 18.2L3 21Z"/><path d="M8 7c-2 3 3 9 7 9l1-2-3-1-1 1-3-3 1-1-1-3Z"/>'],'vk.ru':['vk','<text x="12" y="16" text-anchor="middle" fill="white" stroke="none" font-size="12" font-weight="800">VK</text>'],'max.ru':['max','<path d="M3 20l1-5a9 9 0 118 6c-2 0-4-.6-5-1.6Z"/><path d="M8 15V9l4 4 4-4v6"/>']};
+  const marks={'wa.me':['wa','<path d="M12 2.75a9.25 9.25 0 0 0-7.98 13.94L2.75 21.25l4.67-1.23A9.25 9.25 0 1 0 12 2.75Z"/><path fill="white" stroke="none" d="M9.1 6.6c-.45 0-.9.18-1.22.53-.5.54-.83 1.23-.83 2.12 0 2.95 4.7 7.65 7.65 7.65.89 0 1.58-.33 2.12-.83.35-.32.53-.77.53-1.22 0-.25-.15-.45-.38-.56l-2.4-1.18c-.25-.12-.55-.05-.72.17l-.82 1.04a8.74 8.74 0 0 1-3.35-3.35l1.04-.82c.22-.17.29-.47.17-.72l-1.18-2.4a.66.66 0 0 0-.61-.43Z"/>'],'vk.ru':['vk','<text x="12" y="16" text-anchor="middle" fill="white" stroke="none" font-size="12" font-weight="800">VK</text>'],'max.ru':['max','<path d="M3 20l1-5a9 9 0 118 6c-2 0-4-.6-5-1.6Z"/><path d="M8 15V9l4 4 4-4v6"/>']};
   for(const a of document.querySelectorAll('.contact-list a,.form-real-contacts a,.footer-socials a')){
     const mark=marks[a.hostname];if(!mark)continue;
     a.classList.add('messenger-link','messenger-'+mark[0]);
