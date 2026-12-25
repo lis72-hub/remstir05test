@@ -35,7 +35,10 @@
     contacts.append(link('tel:'+phone, 'Кирилл: '+display),link(whatsapp,'WhatsApp'),link(vk,'ВКонтакте'),link(max,'Канал MAX'));
     if(form.id!=='lead')form.prepend(contacts);
     const consent = form.querySelector('.consent span');
-    consent.firstChild.textContent = review ? 'Согласен передать отзыв в WhatsApp. ' : `Согласен передать данные заявки Кириллу через ${useMax?'MAX':'WhatsApp'} и продублировать их по электронной почте и SMS. `;
+    const policy = document.createElement('button');
+    policy.type = 'button'; policy.className = 'text-button'; policy.dataset.privacy = '';
+    policy.textContent = 'политики конфиденциальности';
+    consent.replaceChildren('Согласен на обработку персональных данных и принимаю условия ', policy, '.');
     if(form.closest('dialog')) form.closest('dialog').querySelector('p.hint').textContent = review ? 'Отзыв получит Кирилл. На сайте он автоматически не публикуется.' : 'Опишите поломку и укажите, как вам перезвонить.';
     const submit = form.querySelector('[type="submit"]'); submit.textContent = useMax ? 'Отправить в MAX' : 'Продолжить в WhatsApp';
     const hint = document.createElement('p'); hint.className = 'hint'; hint.textContent = useMax ? 'Текст заявки будет скопирован. Откроется канал MAX. Телефон и описание поломки отправляйте только в личном сообщении мастеру.' : 'Откроется чат с готовым текстом. Проверьте его и нажмите «Отправить».'; submit.after(hint);
