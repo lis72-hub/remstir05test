@@ -22,3 +22,11 @@
 @media(max-width:600px){.review-stage{height:260px}.review-stage .review-example{inset-inline:12px;padding:21px}.review-stage .review-example h3{font-size:21px}.review-stage .review-example p{font-size:14px}.review-controls{gap:9px}.review-footer{margin-top:15px}}
 @media(prefers-reduced-motion:reduce){.review-stage .review-example,.review-exit-left,.review-exit-right{animation:none;transition:none}}
 .review-stage .review-example{align-items:center;text-align:center}.review-empty-label{color:#728580;font-size:16px;letter-spacing:.025em}.review-controls{user-select:none}
+
+#reviews .review-controls{flex-wrap:wrap;gap:8px}
+#reviews .review-controls>button{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:auto;height:auto;min-height:36px;padding:7px 14px;line-height:1.25;white-space:nowrap;text-decoration:none;border-radius:8px;cursor:pointer}
+#reviews .review-controls>[data-pause]{min-width:96px;font-size:12px;font-weight:500}
+#reviews .review-controls>[data-write-review]{font-size:14px;font-weight:600}
+#reviews .review-controls>button,#reviews .review-controls>button:hover{color:#425957;background:#fff;border-color:#bdcfca}
+#reviews .review-controls>button:hover{border-color:#758e87}
+#reviews .review-controls>button:focus-visible{outline:2px solid currentColor;outline-offset:2px}

@@ -105,7 +105,53 @@
 
 
   const reviews=document.createElement('section');reviews.className='block wrap';reviews.id='reviews';
-  reviews.innerHTML='<div class="section-head"><div><p class="eyebrow">Отзывы</p><h2>Мнение клиентов</h2></div></div><div class="review-stage" id="review-stage"><article class="review-example"><p>Опубликованных отзывов пока нет.</p><button type="button" class="text-button" data-write-review>Оставить отзыв</button></article></div>';
+  const testimonials=[
+    ['Лейла Д.','07.09.2026','Отличный мастер, машинка улетала в стратосферу, после ремонта работает отлично! Первый раз вижу человека по характеристикам: качество, отличная сделанная работа, приемлемая цена!'],
+    ['Ruslan Шакушев','05.07.2026','Отличный мастер. Сделал быстро качественно и с вежливостью!'],
+    ['Александра А.','26.05.2026','Грамотный специалист, пунктуальный, вежливый, не разводит на деньги. Быстро и качественно выполнил работу, всем рекомендую.'],
+    ['Расул','24.05.2026','Быстро качественно не дорого','Профи.ру'],
+    ['Камила','16.04.2026','Отличный мастер. Быстро решил проблему. Спасибо большое. Рекомендую.'],
+    ['Мира','03.04.2026','Приехал в назначенное время вовремя быстро профессионально сделал свою работу Большое спасибо, можно смело рекомендовать своим знакомым'],
+    ['Написат Гусейханова','08.03.2026','Обращалась не один раз, всегда вежливо и качественно выполнял работу. Профессионал своего дела, всем советую. 👍'],
+    ['Наталья Степанова','09.02.2026','Хочу дополнить отзыв 😊 мастера уже знаем не первый год, реаниматор наших стиральных машин. Спасибо что вчера быстро пришли, вы меня очень выручили. Рекомендую, починка стиральных машин на совесть 👍🏻'],
+    ['Шамиль Х.','25.01.2026','Рекомендую. Быстро. Выгодно. Удобно.'],
+    ['Кирилл','23.10.2025','Оперативно договорились, приехал на следующий день к оговоренному времени. Замечаний нет. Спасибо!','Профи.ру'],
+    ['Аида Ашурбекова','07.09.2025','Грамотный мастер !! Рекомендую!!'],
+    ['Зухра Батырбекова','01.08.2025','Спасибо большое Кириллу за его работу. Приехал очень быстро. Проблему нашел, устранил быстро, качественнно и аккуратно. Общается корректно, вежливо. Доступно объяснил причину. Спасибо большое!'],
+    ['А.Х.','30.07.2025','Спасибо большое мастеру Кириллу, хорошо выполнил свою работу, аккуратно и в срок'],
+    ['Ирада Набиева','22.07.2025','Спасибо большое Кириллу за ценные советы!., за вежливость и понимание Мастер своего дела 👍👍👍'],
+    ['КА "Gorodskaya" Ramazanov','24.06.2025','Спасибо Кириллу! Чувствуется, что профессионал в своем деле. Вежлив, пунктуален. Цена соответствует качеству. Удачи ему !'],
+    ['Бурлият .','24.05.2025','Очень понравилась работа мастера! Я очень долго мучалась со своей стиральной машиной, но мастер за быстрое время решил все мои поломки и все отремонтировал! Работа произведена быстро, качественно и самое главное очень чисто!\nТеперь моя машинка работает как новая и без шума!'],
+    ['Карина Мамедова','13.05.2025','Прекрасный мастер, очень быстро нашел проблему поломки стиралки, очень качественно починил + дал гарантию на год, и сейчас все так же по прежнему хорошо работает стиральная машина, не пожалела что наткнулась именно на этого мастера))).'],
+    ['Диана Герейханова','07.05.2025','Мастер пришёл в согласованные время, выярил причину неисправности, дал дельные рекомендации 👍'],
+    ['Павел М.','23.04.2025','Кирилл приехал очень быстро, машинка не набирала у меня воду. Я думал там серьезная проблема, оказалось фильтр забит. Кирилл очень быстро решил всю проблему. однозначно всем рекомендую и советую.'],
+    ['Sergei K.','22.04.2025','Культурный и воспитанный мастер, знающий свою работу. Лишнего не предложит, переживает за качество и практичность.']
+  ];
+  reviews.innerHTML='<div class="section-head"><div><p class="eyebrow">Отзывы</p><h2>Мнение клиентов</h2></div></div><div class="review-stage" id="review-stage" style="display:grid;height:auto"></div><div class="review-controls"><button type="button" class="text-button" data-pause>Пауза</button><button type="button" class="text-button" data-write-review>Оставить отзыв</button></div>';
+  const reviewStage=reviews.querySelector('.review-stage');
+  testimonials.forEach(([name,date,text,source],i)=>{
+    const card=document.createElement('article');
+    card.className='review-example';
+    card.style.cssText='position:relative;inset:auto;grid-area:1/1;height:auto;min-width:0;margin-inline:clamp(10px,5%,52px);align-items:flex-start;justify-content:flex-start;text-align:left;gap:8px;overflow-wrap:anywhere;color:#24242a;border-color:transparent;background:'+(source==='Профи.ру'?'#f5e6eb':'#e9ebef');
+    card.innerHTML='<h3 style="margin:0;color:inherit"></h3><small class="review-meta" style="margin:0;color:#535660"></small><span role="img" aria-label="5 из 5 звёзд" style="color:#ffb800;font-size:21px;letter-spacing:1px;line-height:1.2">★★★★★</span><p style="white-space:pre-line;color:inherit"></p>';
+    card.querySelector('h3').textContent=name;
+    card.querySelector('p').textContent=text;
+    card.querySelector('small').textContent=source ? `${date} · ${source}` : date;
+    card.style.visibility=i===0?'visible':'hidden';
+    reviewStage.append(card);
+  });
+  let reviewIndex=0;
+  const rotateReviews=()=>setInterval(()=>{
+    reviewStage.children[reviewIndex].style.visibility='hidden';
+    reviewIndex=(reviewIndex+1)%testimonials.length;
+    reviewStage.children[reviewIndex].style.visibility='visible';
+  },3000);
+  let reviewTimer=rotateReviews();
+  const pauseReviews=reviews.querySelector('[data-pause]');
+  pauseReviews.onclick=()=>{
+    if(reviewTimer){clearInterval(reviewTimer);reviewTimer=0;}else{reviewTimer=rotateReviews();}
+    pauseReviews.textContent=reviewTimer?'Пауза':'Продолжить';
+  };
   $('faq').before(reviews);
   reviews.querySelector('[data-write-review]').onclick=()=>$('review-dialog').showModal();
 
